@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: sentinel-spam-phishing
+    runtime: python
+    plan: free
+    buildCommand: pip install -r backend/requirements.txt
+    startCommand: uvicorn backend.app:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /api/health
+    envVars:
+      - key: SAVE_SCAN_HISTORY
+        value: "false"
